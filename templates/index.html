@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b13">
+  <meta name="description" content="InstaDown Pro helps save supported public Instagram media and view available post details.">
+  <title>InstaDown Pro — Instagram Media Toolkit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark">I</span><span>insta<span class="brand-accent">down</span><small>PRO MEDIA TOOLKIT</small></span></a>
+    <div class="top-pill"><span class="live-dot"></span> Public media tool</div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow"><span>✦</span> SIMPLE. FAST. BEAUTIFUL.</div>
+      <h1>Your media.<br><span>One clean workspace.</span></h1>
+      <p class="hero-copy">Preview supported Instagram posts, view available captions and details, and save media you have permission to use.</p>
+
+      <section class="panel">
+        <form id="inspect-form" class="url-form">
+          <div class="input-wrap"><span class="link-icon">↗</span><input id="url" name="url" type="url" placeholder="Paste an Instagram post or Reel link..." required autocomplete="url"></div>
+          <button id="fetch-btn" type="submit"><span>Fetch media</span><b>→</b></button>
+        </form>
+        <div class="supported"><span>✓</span> Reels <i></i> Posts <i></i> Carousels <i></i> Public media</div>
+        <div id="status" class="status" aria-live="polite"></div>
+      </section>
+    </section>
+
+    <section id="result" class="result hidden">
+      <div class="result-heading"><div><div class="section-kicker">YOUR MEDIA</div><h2>Post preview</h2></div><span class="result-tag">READY TO REVIEW</span></div>
+      <div class="result-grid">
+        <div class="preview-card">
+          <div class="preview-image-wrap"><img id="thumbnail" alt="Media preview"><div id="media-count" class="media-count"></div></div>
+          <div class="preview-foot"><span class="preview-icon">▣</span><span>Instagram media preview</span></div>
+        </div>
+        <div class="details">
+          <div class="detail-label">POST TITLE</div>
+          <div class="copy-line"><h3 id="post-title">Instagram post</h3><button class="copy-btn" type="button" data-copy="post-title">Copy title</button></div>
+          <div class="profile-row hidden" id="profile-row"><img id="profile-picture" alt="Public profile picture"><div><strong id="username"></strong><small id="user-id"></small></div></div>
+          <div class="detail-label description-label">CAPTION / DESCRIPTION</div>
+          <div class="description-box"><div id="description" class="description">No description available.</div><button class="copy-btn" type="button" data-copy="description">Copy description</button></div>
+          <div id="items" class="item-list"></div>
+          <form action="/download" method="post" id="download-form">
+            <input type="hidden" name="url" id="download-url">
+            <label class="quality-label" for="quality-select">VIDEO QUALITY</label>
+            <select id="quality-select" name="format_id"><option value="">Best available quality</option></select>
+            <button class="download-btn" type="submit"><span>↓</span> Download selected quality</button>
+          </form>
+          <div id="copy-status" class="copy-status" aria-live="polite"></div>
+          <p class="fine-print">A single item downloads as a file. Multi-item carousels may download as a ZIP. Actual formats depend on what Instagram makes available.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="features">
+      <div class="section-kicker center">BUILT FOR THE BASICS, DONE RIGHT</div>
+      <h2 class="features-title">Everything in one place.</h2>
+      <div class="feature-grid">
+        <article class="feature-card"><div class="feature-icon pink">▣</div><h3>Video & photos</h3><p>Save supported public Reels, videos, photos and carousel items.</p></article>
+        <article class="feature-card"><div class="feature-icon purple">▧</div><h3>Post details</h3><p>See available titles, captions, thumbnails and uploader details.</p></article>
+        <article class="feature-card"><div class="feature-icon blue">↧</div><h3>Simple downloads</h3><p>Download supported media in the format the source provides.</p></article>
+      </div>
+    </section>
+    <section class="privacy-note"><span>◎</span><div><strong>Privacy comes first</strong><p>This tool does not bypass private accounts, login restrictions, or access controls. It does not collect passwords, private messages, or hidden personal data.</p></div></section>
+  </main>
+  <footer><a class="footer-brand" href="/">InstaDown Pro</a><span>Use responsibly · Only save media you own or are authorized to use.</span><span>Not affiliated with Instagram.</span></footer>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
